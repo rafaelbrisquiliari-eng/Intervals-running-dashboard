@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Running Performance Center</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">R</span><div><b>RUNNING</b><small>PERFORMANCE CENTER</small></div></div>
+    <nav><a class="active">◫ &nbsp; Overview</a><a>◷ &nbsp; Activities</a><a>⌁ &nbsp; Performance</a><a>✳ &nbsp; Training Intelligence</a></nav>
+    <div class="side-note">DATA SOURCE<br><b>Intervals.icu API</b><span id="connection">Verificando conexão…</span></div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">TRAINING ANALYTICS / PERSONAL</p><h1>Overview</h1><p class="sub">Seu treinamento, em uma única visão.</p></div>
+      <div class="header-actions"><span id="updated">Aguardando sincronização</span><button id="refresh">↻ Atualizar</button></div>
+    </header>
+    <section class="cards">
+      <article class="metric"><label>FITNESS · CTL</label><strong id="ctl">—</strong><small>Condicionamento de longo prazo</small></article>
+      <article class="metric"><label>FATIGUE · ATL</label><strong id="atl">—</strong><small>Carga de curto prazo</small></article>
+      <article class="metric"><label>FORM · TSB</label><strong id="form">—</strong><small>Equilíbrio entre carga e fadiga</small></article>
+      <article class="metric"><label>VOLUME · 7 DIAS</label><strong id="weekly">—</strong><small>Quilômetros corridos</small></article>
+    </section>
+    <section class="grid">
+      <article class="panel wide"><div class="panel-head"><div><h2>Carga e recuperação</h2><p>CTL, ATL e Form — últimos registros disponíveis</p></div><span class="pill">WELLNESS</span></div><div class="chart-wrap"><canvas id="loadChart"></canvas></div></article>
+      <article class="panel"><div class="panel-head"><div><h2>Volume semanal</h2><p>Distância por semana</p></div></div><div class="chart-wrap"><canvas id="volumeChart"></canvas></div></article>
+      <article class="panel"><div class="panel-head"><div><h2>Atividades recentes</h2><p>Últimas corridas sincronizadas</p></div><span class="pill">RUN</span></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>TREINO</th><th>DIST.</th><th>CARGA</th></tr></thead><tbody id="activities"><tr><td colspan="4">Conecte sua conta para carregar os dados.</td></tr></tbody></table></div></article>
+    </section>
+    <div id="notice" class="notice">Configure sua chave de API no backend para iniciar.</div>
+    <footer>Running Performance Center <span>Dados privados · API Key protegida no servidor</span></footer>
+  </main>
+<script src="/static/app.js"></script>
+</body></html>
