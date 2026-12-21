@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Running Performance Center</title><link rel="stylesheet" href="/static/styles.css"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body>
+<aside class="sidebar"><div class="brand"><span class="brand-mark">R</span><div><b>RUNNING</b><small>PERFORMANCE CENTER</small></div></div>
+<nav><button class="nav active" data-page="overview">◫ &nbsp; Overview</button><button class="nav" data-page="activities">◷ &nbsp; Activities</button><button class="nav" data-page="performance">⌁ &nbsp; Performance</button><button class="nav" data-page="intelligence">✳ &nbsp; Training Intelligence</button></nav>
+<div class="side-note">DATA SOURCE<br><b>Intervals.icu</b><span id="connection">Conectando…</span></div></aside>
+<main><header><div><p class="eyebrow">TRAINING ANALYTICS / PERSONAL</p><h1 id="pageTitle">Overview</h1><p class="sub" id="pageSubtitle">Seu treinamento, em uma única visão.</p></div><div class="header-actions"><span id="updated">Aguardando sincronização</span><button id="refresh">↻ Atualizar</button></div></header>
+<section class="cards">
+<article class="metric"><label>FITNESS · CTL</label><strong id="ctl">—</strong><small>Condicionamento de longo prazo</small></article>
+<article class="metric"><label>FATIGUE · ATL</label><strong id="atl">—</strong><small>Carga de curto prazo</small></article>
+<article class="metric"><label>FORM · TSB</label><strong id="tsb">—</strong><small>CTL menos ATL</small></article>
+<article class="metric"><label>VOLUME · 7 DIAS</label><strong id="weekly">—</strong><small>Quilômetros corridos</small></article></section>
+<section class="page active" id="overview">
+<div class="grid"><article class="panel wide"><div class="panel-head"><div><h2>Carga e recuperação</h2><p>Evolução de CTL, ATL e TSB</p></div><span class="pill">WELLNESS</span></div><div class="chart-wrap"><canvas id="loadChart"></canvas></div></article>
+<article class="panel"><h2>Volume semanal</h2><p>Distância por semana</p><div class="chart-wrap"><canvas id="volumeChart"></canvas></div></article>
+<article class="panel"><h2>Últimas corridas</h2><p>Atividades sincronizadas</p><div class="table-wrap"><table><thead><tr><th>DATA</th><th>TREINO</th><th>DIST.</th><th>PACE</th></tr></thead><tbody id="recentRows"></tbody></table></div></article></div></section>
+<section class="page" id="activities"><article class="panel"><div class="panel-head"><div><h2>Histórico de corridas</h2><p>Atividades dos últimos 180 dias</p></div><span class="pill" id="activityCount">—</span></div>
+<div class="filters"><label>Buscar treino <input id="activitySearch" placeholder="Nome da atividade…"></label><label>Período <select id="activityPeriod"><option value="all">Todos</option><option value="30">30 dias</option><option value="90">90 dias</option><option value="180">180 dias</option></select></label></div>
+<div class="table-wrap"><table><thead><tr><th>DATA</th><th>TREINO</th><th>DISTÂNCIA</th><th>PACE</th><th>FC MÉDIA</th><th>CARGA</th></tr></thead><tbody id="allRows"></tbody></table></div></article></section>
+<section class="page" id="performance"><div class="cards">
+<article class="metric"><label>PACE MÉDIO · 30 DIAS</label><strong id="pace30">—</strong><small>Min/km ponderado pela distância</small></article>
+<article class="metric"><label>FC MÉDIA · 30 DIAS</label><strong id="hr30">—</strong><small>Somente treinos com FC disponível</small></article>
+<article class="metric"><label>MAIOR CORRIDA</label><strong id="longest">—</strong><small>Período carregado</small></article>
+<article class="metric"><label>CORRIDAS</label><strong id="runCount">—</strong><small>Período carregado</small></article></div>
+<div class="grid"><article class="panel"><h2>Comparativo de pace</h2><p>Pace médio por atividade (min/km). Menor é mais rápido.</p><div class="chart-wrap"><canvas id="paceChart"></canvas></div></article>
+<article class="panel"><h2>Evolução da frequência cardíaca</h2><p>FC média por atividade, em bpm.</p><div class="chart-wrap"><canvas id="hrChart"></canvas></div></article>
+<article class="panel wide"><h2>Pace x frequência cardíaca</h2><p>Comparação entre ritmo e resposta cardíaca nas corridas com os dois dados disponíveis.</p><div class="chart-wrap"><canvas id="paceHrChart"></canvas></div></article></div></section>
+<section class="page" id="intelligence"><div class="grid"><article class="panel wide"><h2>Training load</h2><p>Fitness, fatigue e form ao longo do tempo.</p><div class="chart-wrap"><canvas id="intelChart"></canvas></div></article>
+<article class="panel wide"><h2>Resumo de treinamento</h2><div id="insights" class="insights"></div></article></div></section>
+<div id="notice" class="notice">Carregando dados…</div><footer>Running Performance Center <span>API Key protegida no servidor</span></footer></main>
+<script src="/static/app.js"></script></body></html>
